@@ -1,6 +1,6 @@
 ﻿# Fabric DP-600 Retail Analytics (Finnish Retail)
 
-Local Medallion Lakehouse and Star Schema practice project modeled after Microsoft Fabric (DP-600) data engineering patterns using **Python**, **Delta Lake (`deltalake`)**, **Pandas**, and **DuckDB** on synthetic Finnish retail data.
+Local Medallion Lakehouse and Star Schema practice project modeled after Microsoft Fabric (DP-600) data engineering patterns using **Python**, **Delta Lake (`deltalake`)**, **Pandas**, **DuckDB**, and **Matplotlib** on synthetic Finnish retail data.
 
 ## Architecture (Medallion + Star Schema)
 
@@ -13,9 +13,14 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
   - `DimProduct` (product catalog and categories with surrogate key `product_sk`)
   - `DimDate` (calendar dimension keyed by `YYYYMMDD`)
 
+## Visual Overview
+
+![Finnish Retail Gold Star Schema Overview](reports/retail_overview.png)
+
 ## Repository Structure
 
-- `src/` - Python pipeline scripts (`01_generate_data.py`, `02_bronze_to_silver.py`, `03_silver_to_gold.py` with Gold Star Schema build and DuckDB SQL validation)
+- `src/` - Python pipeline and visualization scripts (`01_generate_data.py`, `02_bronze_to_silver.py`, `03_silver_to_gold.py` with Gold Star Schema build and DuckDB SQL validation, `04_visualize_gold.py` for chart generation)
+- `reports/` - generated visual charts (`retail_overview.png`)
 - `sql/` - SQL validation queries (`validation_queries.sql`) for Star Schema integrity and metrics
 - `semantic_model/` - Direct Lake semantic model specification (`model_spec.md`) and DAX measures (`measures.dax`)
 - `kql/` - Eventhouse / Real-Time Intelligence KQL queries (`retail_realtime_queries.kql`)
@@ -31,10 +36,11 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
 
 - Create and activate virtual environment: `python -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
 - Install dependencies: `pip install -r requirements.txt`
-- Run the full pipeline:
+- Run the full pipeline and visualization:
   - `python .\src\01_generate_data.py`
   - `python .\src\02_bronze_to_silver.py`
   - `python .\src\03_silver_to_gold.py`
+  - `python .\src\04_visualize_gold.py`
 
 ## Future Enhancements (DP-600)
 
