@@ -24,3 +24,15 @@ CALCULATE (
 
 Return Rate % =
 DIVIDE ( [Returned Revenue], [Total Revenue] )
+
+Net Revenue =
+[Total Revenue] - [Returned Revenue]
+
+Delivered Orders =
+CALCULATE (
+    [Orders Count],
+    FactOrders[delivery_status] = "Delivered"
+)
+
+Avg Item Price =
+DIVIDE ( [Total Revenue], [Units Sold] )
