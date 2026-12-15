@@ -1,0 +1,26 @@
+﻿Total Revenue =
+SUM ( FactOrders[line_total] )
+
+Orders Count =
+DISTINCTCOUNT ( FactOrders[order_id] )
+
+Units Sold =
+SUM ( FactOrders[quantity] )
+
+Avg Order Value =
+DIVIDE ( [Total Revenue], [Orders Count] )
+
+Delivered Revenue =
+CALCULATE (
+    [Total Revenue],
+    FactOrders[delivery_status] = "Delivered"
+)
+
+Returned Revenue =
+CALCULATE (
+    [Total Revenue],
+    FactOrders[delivery_status] = "Returned"
+)
+
+Return Rate % =
+DIVIDE ( [Returned Revenue], [Total Revenue] )

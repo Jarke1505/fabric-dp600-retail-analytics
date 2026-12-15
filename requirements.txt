@@ -1,0 +1,5 @@
+pandas
+pyarrow
+deltalake
+duckdb
+faker
