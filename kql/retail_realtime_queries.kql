@@ -7,18 +7,34 @@ RetailOrdersStream
 | summarize
     orders_count = dcount(order_id),
     total_revenue = round(sum(line_total), 2)
-  by city
+    by city
 | order by total_revenue desc
 
-// 2. Delivery status breakdown and return rate
+// 2. Delivery status breakdown and revenue
 RetailOrdersStream
 | summarize
     events_cnt = count(),
     revenue = round(sum(line_total), 2)
-  by delivery_status
+    by delivery_status
 | order by revenue desc
 
 // 3. Hourly revenue trend for live monitoring
 RetailOrdersStream
 | summarize hourly_revenue = round(sum(line_total), 2) by bin(event_timestamp, 1h)
 | order by event_timestamp asc
+
+// 4. Last 24h hourly orders, units, and revenue
+RetailOrdersStream
+| where event_timestamp >= ago(24h)
+| summarize
+    orders_count = dcount(order_id),
+    units_sold = sum(quantity),
+    hourly_revenue = round(sum(line_total), 2)
+    by bin(event_timestamp, 1h)
+| order by event_timestamp asc
+
+// 5. Stream data quality check for non-positive quantities or totals
+RetailOrdersStream
+| where quantity <= 0 or line_total <= 0
+| project event_timestamp, order_id, city, delivery_status, quantity, unit_price, line_total
+| order by event_timestamp desc
