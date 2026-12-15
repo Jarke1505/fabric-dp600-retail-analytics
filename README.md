@@ -1,6 +1,6 @@
 ﻿# Fabric DP-600 Retail Analytics (Finnish Retail)
 
-Local Medallion Lakehouse and Star Schema practice project modeled after Microsoft Fabric (DP-600) data engineering patterns using **Python**, **Delta Lake (`deltalake`)**, **Pandas**, and **DuckDB**.
+Local Medallion Lakehouse and Star Schema practice project modeled after Microsoft Fabric (DP-600) data engineering patterns using **Python**, **Delta Lake (`deltalake`)**, **Pandas**, and **DuckDB** on synthetic Finnish retail data.
 
 ## Architecture (Medallion + Star Schema)
 
@@ -13,14 +13,26 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
   - `DimProduct` (product catalog and categories with surrogate key `product_sk`)
   - `DimDate` (calendar dimension keyed by `YYYYMMDD`)
 
+## Repository Structure
+
+- `src/` — Python pipeline scripts (`01_generate_data.py`, `02_bronze_to_silver.py`, and Gold / validation steps)
+- `sql/` — SQL validation queries (`validation_queries.sql`) for Star Schema integrity and metrics
+- `semantic_model/` — Direct Lake semantic model specification (`model_spec.md`) and DAX measures (`measures.dax`)
+- `kql/` — Eventhouse / Real-Time Intelligence KQL queries (`retail_realtime_queries.kql`)
+- `.gitignore` — excludes local virtual environment (`.venv/`) and generated data (`data/`)
+
 ## Validation Highlights (DuckDB)
 
 - Verified **120** fact rows with **0** null foreign keys across `customer_sk`, `product_sk`, and `date_key`.
 - Top cities by revenue: Tampere, Helsinki, Turku, Kerava, Espoo, Vantaa, Oulu.
 - Top categories by revenue: Furniture, Kitchen, Outdoor, Textiles, Home & Living.
 
-## Next Steps (DP-600 & GitHub)
+## Local Setup & Run
 
-- Save reusable SQL validation scripts in `sql/`
-- Document Star Schema relationships, Direct Lake design, and DAX measures in `semantic_model/`
-- Add Real-Time Intelligence / Eventhouse KQL queries in `kql/`
+- Create and activate virtual environment: `python -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
+- Install dependencies: `pip install -r requirements.txt`
+
+## Future Enhancements (DP-600)
+
+- Connect pipelines, SQL checks, Direct Lake semantic model, and Eventhouse KQL queries directly to a Microsoft Fabric workspace.
+- Add automated data quality assertions and CI checks for SQL and Python scripts.
