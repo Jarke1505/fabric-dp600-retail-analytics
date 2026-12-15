@@ -4,10 +4,10 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
 
 ## Architecture (Medallion + Star Schema)
 
-- `data/raw_landing` — incoming batch CSV files (`batch_01`, `batch_02`: customers, products, orders)
-- `data/bronze` — raw Delta tables (`bronze_customers`, `bronze_products`, `bronze_orders`)
-- `data/silver` — cleaned and conformed Delta tables (`silver_customers` with **SCD Type 2** history tracking, deduplicated `silver_orders` and `silver_products`)
-- `data/gold` — analytics-ready **Star Schema** Delta tables:
+- `data/raw_landing` - incoming batch CSV files (`batch_01`, `batch_02`: customers, products, orders)
+- `data/bronze` - raw Delta tables (`bronze_customers`, `bronze_products`, `bronze_orders`)
+- `data/silver` - cleaned and conformed Delta tables (`silver_customers` with **SCD Type 2** history tracking, deduplicated `silver_orders` and `silver_products`)
+- `data/gold` - analytics-ready **Star Schema** Delta tables:
   - `FactOrders` (`order_id`, `customer_sk`, `product_sk`, `date_key`, `quantity`, `unit_price`, `line_total`, `delivery_status`)
   - `DimCustomer` (current customer attributes with surrogate key `customer_sk`)
   - `DimProduct` (product catalog and categories with surrogate key `product_sk`)
@@ -15,11 +15,11 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
 
 ## Repository Structure
 
-- `src/` — Python pipeline scripts (`01_generate_data.py`, `02_bronze_to_silver.py`, and Gold / validation steps)
-- `sql/` — SQL validation queries (`validation_queries.sql`) for Star Schema integrity and metrics
-- `semantic_model/` — Direct Lake semantic model specification (`model_spec.md`) and DAX measures (`measures.dax`)
-- `kql/` — Eventhouse / Real-Time Intelligence KQL queries (`retail_realtime_queries.kql`)
-- `.gitignore` — excludes local virtual environment (`.venv/`) and generated data (`data/`)
+- `src/` - Python pipeline scripts (`01_generate_data.py`, `02_bronze_to_silver.py`, `03_silver_to_gold.py` with Gold Star Schema build and DuckDB SQL validation)
+- `sql/` - SQL validation queries (`validation_queries.sql`) for Star Schema integrity and metrics
+- `semantic_model/` - Direct Lake semantic model specification (`model_spec.md`) and DAX measures (`measures.dax`)
+- `kql/` - Eventhouse / Real-Time Intelligence KQL queries (`retail_realtime_queries.kql`)
+- `.gitignore` - excludes local virtual environment (`.venv/`) and generated data (`data/`)
 
 ## Validation Highlights (DuckDB)
 
@@ -31,6 +31,10 @@ Local Medallion Lakehouse and Star Schema practice project modeled after Microso
 
 - Create and activate virtual environment: `python -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
 - Install dependencies: `pip install -r requirements.txt`
+- Run the full pipeline:
+  - `python .\src\01_generate_data.py`
+  - `python .\src\02_bronze_to_silver.py`
+  - `python .\src\03_silver_to_gold.py`
 
 ## Future Enhancements (DP-600)
 
